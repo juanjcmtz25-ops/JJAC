@@ -26,18 +26,19 @@
         </nav>
     </header>
 
-<form method="post">
+<form action="{% url 'registro' %}" method="POST">
+    {% csrf_token %}
     <label>Nombre:</label>
     <input type="text" name="nombre" placeholder="Escribe tu nombre..." required>
     <label>Apellido paterno:</label>
-    <input type="text" name="apellido" placeholder="Escribe tu apellido materno..." required>
+    <input type="text" name="apellidop" placeholder="Escribe tu apellido paterno..." required>
     <label>Apellido materno:</label>
-    <input type="text" name="apellido" placeholder="Escribe tu apellido materno..." required>
+    <input type="text" name="apellidom" placeholder="Escribe tu apellido materno..." required>
     <label>Edad:</label>
-    <input type="number" name="edad" min="14" max="25" placeholder="Escribe tu edad..." required>
+    <input type="number" name="edad" min="14" max="67" placeholder="Escribe tu edad..." required>
     <label>Genero:</label><br>
-    <input type="radio" name="femenino" value="femenino">Femenino<br>
-    <input type="radio" name="masculino" value="masculino">Masculino<br>
+    <input type="radio" name="genero" value="femenino">femenino<br>
+    <input type="radio" name="genero" value="masculino">masculino<br>
     <label>Intereses:</label><br>
     <input type="checkbox" name="intereses" value="futbol">Futbol<br>
     <input type="checkbox" name="intereses" value="musica">Musica<br>
